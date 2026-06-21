@@ -23,7 +23,15 @@ async def get_stock_detail(
 ):
     detail = await stock_service.get_stock_detail(ticker, market)
     if detail is None:
-        raise HTTPException(status_code=404, detail="종목을 찾을 수 없습니다")
+        if market == "US":
+            message = (
+                "시세 정보를 가져오지 못했습니다. "
+                "Yahoo Finance가 일시적으로 요청을 제한(429) 중일 수 있습니다. "
+                "잠시 후 다시 시도해주세요"
+            )
+        else:
+            message = "종목을 찾을 수 없습니다. 티커가 정확한지 확인해주세요"
+        raise HTTPException(status_code=404, detail=message)
 
     await recent_views_col.update_one(
         {"userId": user_id, "ticker": ticker},
