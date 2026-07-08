@@ -102,18 +102,3 @@ curl "http://localhost:8000/stocks/005930?market=KR" \
 curl "http://localhost:8000/predictions/AAPL?market=US"
 curl "http://localhost:8000/predictions/005930?market=KR"
 ```
-
-## 6. 다음 단계로 직접 해야 할 일
-
-코드와 인프라는 여기까지 동작하도록 만들었습니다. 아래는 본인이 직접 진행해야 하는 항목입니다.
-
-1. **Docker 설치 및 실행**: 로컬 PC(또는 서버)에 Docker Desktop / Docker Engine 설치 후 위 "1. 실행 방법" 그대로 실행.
-2. **.env 채우기**: 최소한 `SECRET_KEY`는 임의의 긴 문자열로 변경. 카카오/구글 로그인을 쓰려면 각 콘솔에서 앱 등록 후 발급받은 client_id/secret 입력.
-   - 카카오: https://developers.kakao.com
-   - 구글: https://console.cloud.google.com
-   - DART(공시/재무 근거, 선택): https://opendart.fss.or.kr 회원가입 → 인증키 신청 → `.env`의 `DART_API_KEY`에 입력. 안 넣어도 시세/예측 자체는 정상 동작하고, 예측 근거에서 공시/재무 항목만 빠집니다.
-3. **Swagger(`/docs`)에서 전체 API 직접 호출 테스트**: 회원가입 → 로그인 → 토큰 Authorize → 관심종목 추가 → 예측 조회 순으로 확인.
-4. **국내 주식 실데이터 연동 여부 결정**: 더미로 계속 갈지, 증권사 API 제휴를 받을지 결정 필요(문서 3.2 데이터 원칙과 직결).
-5. **AI 예측 고도화 여부 결정**: 지금의 규칙 기반으로 충분한지, 실제 LLM(OpenAI 등) API 키를 받아서 `prediction_service.py`를 교체할지 결정.
-6. **React Native 프론트엔드는 별도 작업**: 이번 산출물은 백엔드 단독입니다. 화면 설계서(문서 6장)에 맞는 RN 앱은 추후 별도로 요청해야 합니다.
-7. **운영 배포 시 보안 점검**: CORS `allow_origins=["*"]`를 실제 앱 도메인/스킴으로 제한, `.env`를 git에 올리지 않도록 확인(`.gitignore`에 이미 포함됨).
